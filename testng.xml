@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Appium Mobile Automation Suite" verbose="2">
+    
+    <listeners>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+    </listeners>
+
+    <!-- Task 1: Sanity Tests -->
+    <test name="Task 1 - Environment and Sanity Check">
+        <classes>
+            <class name="com.automation.tests.Task1SanityTest"/>
+        </classes>
+    </test>
+
+    <!-- Task 2: Locator Tests -->
+    <test name="Task 2 - Locator Selection and Robustness">
+        <classes>
+            <class name="com.automation.tests.Task2LocatorTest"/>
+        </classes>
+    </test>
+
+    <!-- Task 3: Gesture Tests -->
+    <test name="Task 3 - Gestures and Advanced Interactions">
+        <classes>
+            <class name="com.automation.tests.Task3GestureTest"/>
+        </classes>
+    </test>
+
+</suite>
+

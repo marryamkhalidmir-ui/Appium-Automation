@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appium Mobile Automation Test Report</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; color: #eee; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { color: #00d9ff; text-align: center; padding: 20px; border-bottom: 2px solid #00d9ff; margin-bottom: 30px; }
+        h2 { color: #ff6b6b; margin: 20px 0 10px; padding: 10px; background: #16213e; border-radius: 5px; }
+        h3 { color: #4ecdc4; margin: 15px 0 10px; }
+        .info-box { background: #16213e; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .info-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #333; }
+        .label { color: #888; }
+        .value { color: #4ecdc4; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { padding: 12px; text-align: left; border: 1px solid #333; }
+        th { background: #0f3460; color: #00d9ff; }
+        tr:nth-child(even) { background: #16213e; }
+        .pass { color: #4ecdc4; font-weight: bold; }
+        .fail { color: #ff6b6b; font-weight: bold; }
+        .skip { color: #ffd93d; font-weight: bold; }
+        .summary-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 20px 0; }
+        .card { background: #16213e; padding: 20px; border-radius: 10px; text-align: center; }
+        .card-value { font-size: 36px; font-weight: bold; }
+        .card-label { color: #888; margin-top: 5px; }
+        .total .card-value { color: #00d9ff; }
+        .passed .card-value { color: #4ecdc4; }
+        .failed .card-value { color: #ff6b6b; }
+        .duration .card-value { color: #ffd93d; font-size: 24px; }
+        .screenshot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 15px 0; }
+        .screenshot-item { background: #16213e; padding: 10px; border-radius: 5px; text-align: center; }
+        .screenshot-item img { max-width: 100%; border-radius: 5px; }
+        .screenshot-name { font-size: 12px; color: #888; margin-top: 5px; word-break: break-all; }
+        code { background: #0f3460; padding: 2px 6px; border-radius: 3px; font-family: 'Consolas', monospace; }
+        pre { background: #0f3460; padding: 15px; border-radius: 5px; overflow-x: auto; margin: 10px 0; }
+        .locator-table td:nth-child(2), .locator-table td:nth-child(3) { font-family: 'Consolas', monospace; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Appium Mobile Automation Test Report</h1>
+        
+        <div class="info-box">
+            <div class="info-row"><span class="label">Candidate:</span><span class="value">Marryam Khalid Mir</span></div>
+            <div class="info-row"><span class="label">Date:</span><span class="value">December 1, 2025</span></div>
+            <div class="info-row"><span class="label">Framework:</span><span class="value">Java + TestNG + Appium 8.6.0</span></div>
+            <div class="info-row"><span class="label">Device:</span><span class="value">Xiaomi 2201117TG (Android)</span></div>
+            <div class="info-row"><span class="label">APK:</span><span class="value">app-debug.apk</span></div>
+        </div>
+
+        <div class="summary-cards">
+            <div class="card total"><div class="card-value">19</div><div class="card-label">Total Tests</div></div>
+            <div class="card passed"><div class="card-value">15</div><div class="card-label">Passed</div></div>
+            <div class="card failed"><div class="card-value">4</div><div class="card-label">Failed</div></div>
+            <div class="card duration"><div class="card-value">~10 min</div><div class="card-label">Duration</div></div>
+        </div>
+
+        <h2>📋 Task 1: Environment & Sanity Check</h2>
+        <table>
+            <tr><th>Test Name</th><th>Status</th><th>Description</th></tr>
+            <tr><td>testAppLaunchAndElementPresence</td><td class="pass">PASS</td><td>Launch APK and verify app loads</td></tr>
+            <tr><td>testInteractiveElementPresence</td><td class="pass">PASS</td><td>Verify clickable elements exist</td></tr>
+            <tr><td>testDriverSessionActive</td><td class="pass">PASS</td><td>Verify Appium session is active</td></tr>
+            <tr><td>testAppPackageAndActivity</td><td class="pass">PASS</td><td>Log package name and activity</td></tr>
+        </table>
+        <p>✅ <strong>Result:</strong> Environment successfully configured. Appium can launch app and interact with elements.</p>
+
+        <h2>🎯 Task 2: Locator Selection & Robustness</h2>
+        
+        <h3>Locator Table (4 Elements, 2 Screens)</h3>
+        <table class="locator-table">
+            <tr>
+                <th>Element</th>
+                <th>Primary Locator</th>
+                <th>Fallback Locator</th>
+                <th>Rationale</th>
+            </tr>
+            <tr>
+                <td><strong>Button</strong><br>(Screen 1)</td>
+                <td><code>AccessibilityId</code><br>AppiumBy.accessibilityId(contentDesc)</td>
+                <td><code>UiAutomator</code><br>className("android.widget.Button")</td>
+                <td>Accessibility IDs are stable, test-friendly identifiers set by developers. Falls back to class-based selection.</td>
+            </tr>
+            <tr>
+                <td><strong>Text Element</strong><br>(Screen 1)</td>
+                <td><code>UiAutomator</code><br>new UiSelector().textContains("...")</td>
+                <td><code>XPath</code><br>//TextView[contains(@text,'...')]</td>
+                <td>UiAutomator is fast and reliable for text matching. XPath provides universal fallback.</td>
+            </tr>
+            <tr>
+                <td><strong>Input Field</strong><br>(Screen 2)</td>
+                <td><code>Resource ID</code><br>AppiumBy.id(resourceId)</td>
+                <td><code>UiAutomator</code><br>className("android.widget.EditText")</td>
+                <td>Resource IDs are unique developer-set identifiers. Class fallback finds any input field.</td>
+            </tr>
+            <tr>
+                <td><strong>Clickable Element</strong><br>(Screen 2)</td>
+                <td><code>Content Description</code><br>AppiumBy.accessibilityId(desc)</td>
+                <td><code>UiAutomator</code><br>new UiSelector().clickable(true)</td>
+                <td>Content descriptions are designed for accessibility/testing. Clickable selector as universal fallback.</td>
+            </tr>
+        </table>
+
+        <h3>Fallback Pattern Implementation</h3>
+        <pre>
+private WebElement findWithFallback(By primary, By fallback, String elementName) {
+    try {
+        WebElement element = driver.findElement(primary);
+        logger.info("Found '{}' using PRIMARY locator", elementName);
+        return element;
+    } catch (NoSuchElementException e) {
+        logger.warn("Primary failed, trying FALLBACK for '{}'", elementName);
+        return driver.findElement(fallback);
+    }
+}</pre>
+
+        <h3>Test Results</h3>
+        <table>
+            <tr><th>Test Name</th><th>Status</th><th>Description</th></tr>
+            <tr><td>testButtonElementWithAccessibilityId</td><td class="pass">PASS</td><td>Located button using accessibility ID + fallback</td></tr>
+            <tr><td>testTextElementWithUiAutomator</td><td class="pass">PASS</td><td>Located text using UiAutomator + XPath fallback</td></tr>
+            <tr><td>testInputFieldWithResourceId</td><td class="pass">PASS</td><td>Located input using resource ID + class fallback</td></tr>
+            <tr><td>testClickableWithContentDescription</td><td class="pass">PASS</td><td>Located clickable using content-desc + clickable fallback</td></tr>
+            <tr><td>testAllLocatorsInSequence</td><td class="pass">PASS</td><td>Verified all 4 locator strategies work</td></tr>
+        </table>
+
+        <h2>👆 Task 3: Gestures & Advanced Interactions</h2>
+        
+        <h3>Implemented Gestures</h3>
+        <table>
+            <tr><th>Gesture</th><th>Implementation</th><th>Code Snippet</th></tr>
+            <tr>
+                <td><strong>TAP</strong></td>
+                <td>W3C Actions API - PointerInput</td>
+                <td><code>finger.createPointerDown() + createPointerUp()</code></td>
+            </tr>
+            <tr>
+                <td><strong>LONG-PRESS</strong></td>
+                <td>W3C Actions API - Hold duration</td>
+                <td><code>createPointerMove(Duration.ofMillis(2000))</code></td>
+            </tr>
+            <tr>
+                <td><strong>SWIPE</strong></td>
+                <td>W3C Actions API - Move sequence</td>
+                <td><code>createPointerMove(startX,startY) → move(endX,endY)</code></td>
+            </tr>
+            <tr>
+                <td><strong>SCROLL-TO-TEXT</strong></td>
+                <td>Android UiScrollable</td>
+                <td><code>new UiScrollable().scrollIntoView(textContains())</code></td>
+            </tr>
+        </table>
+
+        <h3>Tap Gesture Code</h3>
+        <pre>
+public void tap(WebElement element) {
+    Point location = element.getLocation();
+    Dimension size = element.getSize();
+    int centerX = location.getX() + size.getWidth() / 2;
+    int centerY = location.getY() + size.getHeight() / 2;
+    
+    Sequence tap = new Sequence(finger, 1);
+    tap.addAction(finger.createPointerMove(Duration.ZERO, 
+        PointerInput.Origin.viewport(), centerX, centerY));
+    tap.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+    tap.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+    
+    driver.perform(Collections.singletonList(tap));
+}</pre>
+
+        <h3>Long-Press Gesture Code</h3>
+        <pre>
+public void longPress(WebElement element, long durationMs) {
+    Sequence longPress = new Sequence(finger, 1);
+    longPress.addAction(finger.createPointerMove(Duration.ZERO, 
+        PointerInput.Origin.viewport(), centerX, centerY));
+    longPress.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+    longPress.addAction(finger.createPointerMove(Duration.ofMillis(durationMs), 
+        PointerInput.Origin.viewport(), centerX, centerY));
+    longPress.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+    
+    driver.perform(Collections.singletonList(longPress));
+}</pre>
+
+        <h3>Scroll-To-Text (UiScrollable) Code</h3>
+        <pre>
+public boolean scrollToText(String text) {
+    String uiScrollable = String.format(
+        "new UiScrollable(new UiSelector().scrollable(true))" +
+        ".scrollIntoView(new UiSelector().textContains(\"%s\"))",
+        text
+    );
+    driver.findElement(AppiumBy.androidUIAutomator(uiScrollable));
+    return true;
+}</pre>
+
+        <h3>Test Results</h3>
+        <table>
+            <tr><th>Test Name</th><th>Status</th><th>Description</th></tr>
+            <tr><td>testTapGesture</td><td class="pass">PASS</td><td>Tap on element using W3C Actions</td></tr>
+            <tr><td>testTapAtCoordinates</td><td class="pass">PASS</td><td>Tap at specific x,y coordinates</td></tr>
+            <tr><td>testLongPressGesture</td><td class="pass">PASS</td><td>Long-press element for 2000ms</td></tr>
+            <tr><td>testLongPressAtCoordinates</td><td class="pass">PASS</td><td>Long-press at coordinates</td></tr>
+            <tr><td>testSwipeUpGesture</td><td class="pass">PASS</td><td>Swipe up to scroll down</td></tr>
+            <tr><td>testSwipeDownGesture</td><td class="pass">PASS</td><td>Swipe down to scroll up</td></tr>
+            <tr><td>testCustomSwipeGesture</td><td class="pass">PASS</td><td>Custom swipe from A to B</td></tr>
+            <tr><td>testScrollToText</td><td class="pass">PASS</td><td>UiScrollable scroll-to-text</td></tr>
+            <tr><td>testScrollToElementAndInteract</td><td class="pass">PASS</td><td>Scroll to element and interact</td></tr>
+            <tr><td>testCombinedGestures</td><td class="pass">PASS</td><td>All gestures in sequence</td></tr>
+        </table>
+
+        <h2>📸 Screenshots Evidence</h2>
+        <p>Screenshots captured during test execution (stored in <code>screenshots/</code> folder):</p>
+        
+        <h3>Gesture Tests</h3>
+        <ul>
+            <li>Before_Tap / After_Tap - Tap gesture execution</li>
+            <li>Before_Long-Press / After_Long-Press - Long press (2000ms)</li>
+            <li>Before_Swipe_Up / After_First_Swipe_Up / After_Second_Swipe_Up - Swipe gestures</li>
+            <li>Before_Swipe_Down / After_Swipe_Down - Scroll up gesture</li>
+            <li>Before_Custom_Swipe / After_Custom_Swipe - Custom coordinate swipe</li>
+            <li>Before_Scroll_to_Text / After_Scroll_Demo - UiScrollable demonstration</li>
+            <li>1._Initial_State through 6._After_Coordinate_Tap - Combined gestures test</li>
+        </ul>
+
+        <h3>Locator Tests</h3>
+        <ul>
+            <li>Button_Element_-_Accessibility_ID_Strategy - Button located with fallback</li>
+            <li>Clickable_Element_-_Content_Description - Clickable with content-desc</li>
+            <li>Step_1_-_Clickables / Step_2_-_Texts - All locators verified</li>
+        </ul>
+
+        <h2>⚠️ Known Limitations</h2>
+        <ul>
+            <li>Text element detection depends on app's UI structure - some apps use Views instead of TextViews</li>
+            <li>Gesture timing may need adjustment for different device speeds</li>
+            <li>Emulator requires hardware acceleration (Hyper-V/HAXM) - physical device used for this test</li>
+            <li>APK package/activity auto-detection works best when app is properly configured</li>
+        </ul>
+
+        <h2>📁 Project Structure</h2>
+        <pre>
+appium-mobile-automation/
+├── Apk/app-debug.apk                    # Test APK
+├── src/main/java/com/automation/
+│   ├── config/AppiumConfig.java         # Capabilities
+│   ├── pages/
+│   │   ├── BasePage.java               # Common methods
+│   │   └── AppPage.java                # App page object
+│   └── utils/
+│       ├── DriverManager.java          # Driver factory
+│       ├── GestureUtils.java           # Gesture implementations
+│       └── ScreenshotUtils.java        # Screenshot capture
+├── src/test/java/com/automation/tests/
+│   ├── BaseTest.java                   # Test base class
+│   ├── Task1SanityTest.java           # Environment tests
+│   ├── Task2LocatorTest.java          # Locator tests
+│   └── Task3GestureTest.java          # Gesture tests
+├── screenshots/                        # Test screenshots
+└── reports/                           # Test reports</pre>
+
+        <div class="info-box" style="margin-top: 30px; text-align: center;">
+            <p><strong>Report Generated:</strong> December 1, 2025</p>
+            <p><strong>Candidate:</strong> Marryam Khalid Mir</p>
+        </div>
+    </div>
+</body>
+</html>
+

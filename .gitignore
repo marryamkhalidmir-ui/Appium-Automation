@@ -1,0 +1,40 @@
+# Compiled class files
+target/
+*.class
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# Build files
+build/
+out/
+
+# Logs
+*.log
+logs/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Maven
+*.jar
+!Apk/*.apk
+
+# Allure results (can be regenerated)
+allure-results/
+
+# Node modules (if any)
+node_modules/
+
+# Environment files
+.env
+*.env
+
+# Temp files
+*.tmp
+*.temp
